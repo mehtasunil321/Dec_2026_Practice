@@ -1,6 +1,6 @@
 from collections import namedtuple
 
--- cannot be changed after creation
+# namedtuple fields cannot be changed after creation
 
 Point = namedtuple('Point', ['x', 'y'])
 

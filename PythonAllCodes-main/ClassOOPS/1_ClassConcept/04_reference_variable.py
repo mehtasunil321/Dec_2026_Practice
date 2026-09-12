@@ -25,6 +25,6 @@ ajay.age
 vijay.age
 vijay.age=34
 print(ajay.age)
-print((vijay.age)
+print(vijay.age)
 
 

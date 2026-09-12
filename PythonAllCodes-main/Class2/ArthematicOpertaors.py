@@ -53,11 +53,11 @@ obj3.a=1700
 
  
 
-obj.add()
-obj2.
+# obj.add()
+# obj2.
 
-obj.add()
-ob2.add()
+# obj.add()
+# ob2.add()
 
 
 

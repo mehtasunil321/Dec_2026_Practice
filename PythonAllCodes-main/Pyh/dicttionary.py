@@ -1,8 +1,8 @@
 dict = {'Alice': '2341', 'Beth': '9102', 'Cecil': '3258'}
 dict = {'Name': 'Zara', 'Age': 7, 'Class': 'First'};
 
-print "dict['Name']: ", dict['Name'];
-print "dict['Age']: ", dict['Age'];
+print("dict['Name']: ", dict['Name'])
+print("dict['Age']: ", dict['Age'])
 
 dict = {'Name': 'Zara', 'Age': 7, 'Class': 'First'};
 
@@ -10,11 +10,13 @@ dict['Age'] = 8; # update existing entry
 dict['School'] = "DPS School"; # Add new entry
 
 
-print "dict['Age']: ", dict['Age'];
-print "dict['School']: ", dict['School'];
+print("dict['Age']: ", dict['Age'])
+print("dict['School']: ", dict['School'])
 
 
 
+"""
+Dictionary built-in functions and methods (reference):
 SN	Function with Description
 1	cmp(dict1, dict2)
 Compares elements of both dict.
@@ -47,3 +49,5 @@ Similar to get(), but will set dict[key]=default if key is not already in dict
 Adds dictionary dict2's key-values pairs to dict
 10	dict.values()
 Returns list of dictionary dict's values
+
+"""

@@ -13,6 +13,8 @@ list2 = [1, 2, 3, 4, 5, 6, 7 ];
 # len, min, max,list(seq)// converts a tuple to list
 
 
+"""
+List methods (reference):
 SN	Methods with Description
 1	list.append(obj)
 Appends object obj to list
@@ -32,3 +34,5 @@ Removes object obj from list
 Reverses objects of list in place
 9	list.sort([func])
 Sorts objects of list, use compare func if given
+
+"""

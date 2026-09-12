@@ -75,6 +75,10 @@ Base.metadata.create_all(bind=engine)
 
 
 
+class ItemCreate(BaseModel):
+    name: str
+    description: str
+
 class ItemRead(ItemCreate):
     id: int
     #adding this for pydantic v2 compatibility
@@ -89,9 +93,6 @@ app = FastAPI(title="University Portal API", description="A simple CRUD API with
 def read_root():
     return {"message": "Welcome to University Portal API", "database": "MySQL"}
 
-class ItemCreate(BaseModel):
-    name: str
-    description: str
 
 def get_db():
     db = SessionLocal()
@@ -102,7 +103,7 @@ def get_db():
 
 
 @app.post("/items/", response_model=ItemRead)
-def create_item(item: ItemCreate, dbObj: Session = Depends(get_db)):
+def create_item(item: ItemCreate, db: Session = Depends(get_db)):
     db_item = Item(name=item.name, description=item.description)
     #created Item 
     print("Item created ",db_item)
@@ -128,24 +129,24 @@ def create_item(item: ItemCreate, dbObj: Session = Depends(get_db)):
 @app.get("/items/", response_model=list[ItemRead])
 
 
-@app.get("/Items")
-def functionWhichWIllExecute():
+# @app.get("/Items")
+# def functionWhichWIllExecute():
     #connect to DB
-objDB = SessionLocal()
+# objDB = SessionLocal()
 #query to get table data 
-objDB.execute("Select* from Items")
-objDB.query(Item).all()
+# objDB.execute("Select* from Items")
+# objDB.query(Item).all()
 
-objDB.commit()
+# objDB.commit()
 #close connection
-objDB.close()
+# objDB.close()
 
 
 
 #
 
 
-    return Items
+#     return Items
 
 
 
@@ -159,22 +160,22 @@ objDB.close()
 def read_items(db: Session = Depends(get_db)):
 
     
-        return db.query(Item).all()
+    return db.query(Item).all()
 
-def get_db():
-    db = SessionLocal
-   return db 
+# def get_db():
+#     db = SessionLocal
+#    return db 
 
 
 
 #api
-@app.delete("/Items/{item_id}")
-def functionAme(itemid: int, db: Session = Depends(get_db)):
+# @app.delete("/Items/{item_id}")
+# def functionAme(itemid: int, db: Session = Depends(get_db)):
 
 
 
     #connect to DB
-    db.
+#     db.
 
    
 
@@ -199,7 +200,7 @@ def functionAme(itemid: int, db: Session = Depends(get_db)):
 
 
 
-    return Item
+#     return Item
 
 
 
@@ -211,10 +212,10 @@ def functionAme(itemid: int, db: Session = Depends(get_db)):
 
 @app.get("/items/{item_id}", response_model=ItemRead)
 def read_item(item_id: int, db: Session = Depends(get_db)):
-    try:
+#     try:
      #query 
     #db.execute("Al")
-    except:
+#     except:
     
 
 
@@ -229,26 +230,26 @@ def read_item(item_id: int, db: Session = Depends(get_db)):
     return db_item
 
 #int, Item
-class OwnItemResponse(BaseModel):
-    item_id: int
-    Item.name: str
-    Item.description: str
+# class OwnItemResponse(BaseModel):
+#     item_id: int
+#     Item.name: str
+#     Item.description: str
 
 #api
-@app.put("items/{item_id}",response_model=OwnItemResponse)
-def fujnciton(item_id:int,body:Item ,db: = Session = Depends(get_db)):
+# @app.put("items/{item_id}",response_model=OwnItemResponse)
+# def fujnciton(item_id:int,body:Item ,db: = Session = Depends(get_db)):
    #connet to DB 
-    db= Session = Depends(get_db)
-  try:
+#     db= Session = Depends(get_db)
+#   try:
 
 #query
 #sql = 
-  db = obj.execute(,
+#   db = obj.execute(,
   #query get it 
-  db =execute 
-  )
+#   db =execute 
+#   )
 #fastAPI Predefined Function 
-  db = obj.execute("SELECT * FROM Items WHERE id=:item_id", {"item_id": item_id})
+#   db = obj.execute("SELECT * FROM Items WHERE id=:item_id", {"item_id": item_id})
 
 
 
@@ -277,18 +278,18 @@ def fujnciton(item_id:int,body:Item ,db: = Session = Depends(get_db)):
 #put -- > item id .. connect to DB ... query ... update ... commit ... close
 
 #API
-@app.put("/Items/{item_id}")
-def update_item(db: Session = Depends(get_db), item_id: int, item: ItemCreate):
+# @app.put("/Items/{item_id}")
+# def update_item(db: Session = Depends(get_db), item_id: int, item: ItemCreate):
      #collect body
      #connect to DB     
-        db_item = db.query(Item).filter(Item.id == item_id).first()
-        if not db_item:
-            raise HTTPException(status_code=404, detail="Item not found")
-        db_item.name = item.name
-        db_item.description = item.description
+#         db_item = db.query(Item).filter(Item.id == item_id).first()
+#         if not db_item:
+#             raise HTTPException(status_code=404, detail="Item not found")
+#         db_item.name = item.name
+#         db_item.description = item.description
 
-   db.commit()
-   db.close()         
+#    db.commit()
+#    db.close()         
 
 
 
@@ -326,8 +327,8 @@ def update_item(item_id: int, item: ItemCreate, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(db_item)
     return db_item
-xyz = FastAPI()
-@api.
+# xyz = FastAPI()
+# @api.
 
 @app.delete("/items/{item_id}")
 def delete_item(item_id: int, db: Session = Depends(get_db)):
@@ -342,10 +343,10 @@ def delete_item(item_id: int, db: Session = Depends(get_db)):
 def function():
     #db check conneectivity
     try:
-    db = SessionLocal()
-    db.execute(text("SELECT * from items"))
-    db.referesh()
-    db.close()
+        db = SessionLocal()
+        db.execute(text("SELECT * from items"))
+        # db.referesh()  # not a Session method
+        db.close()
     except Exception as e:
         raise HTTPException(status_code=500, detail="Database connection error")
         raise HTTPException(status_code=500, detail="Database connection error")

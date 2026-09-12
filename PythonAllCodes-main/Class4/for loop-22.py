@@ -1,6 +1,6 @@
 #!/usr/bin/python
 
- for i in range(5):
+for i in range(5):
     print(i)
 
 #0
@@ -10,10 +10,10 @@
 #4
 
 
- # Measure some strings:
- words = ['cat', 'window', 'defenestrate']
- for w in words:
-     print(w, len(w))
+# Measure some strings:
+words = ['cat', 'window', 'defenestrate']
+for w in words:
+    print(w, len(w))
 
 #cat 3
 #window 6

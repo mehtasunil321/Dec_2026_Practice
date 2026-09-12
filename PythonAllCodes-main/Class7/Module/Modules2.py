@@ -2,7 +2,7 @@ a=90  #global
 
 
 def add():
-    c=7   //local
+    c=7   #local
     print("Addition is ")
     print(c)
     print(a)  #global  
@@ -11,7 +11,8 @@ add()
 c=90
 
 
-class Sample 
+class Sample:
+    pass
 
 
 

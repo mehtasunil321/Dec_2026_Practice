@@ -23,6 +23,8 @@ var1 = 'Hello World!'
 #Counts how many times str occurs in string or in a substring of string if starting index beg and ending index end are given
 #4	decode(encoding='UTF-8',errors='strict')
 #Decodes the string using the codec registered for encoding. encoding defaults to the default string encoding.
+"""
+String method reference (continued):
 5	encode(encoding='UTF-8',errors='strict')
 Returns encoded string version of string; on error, default is to raise a ValueError unless errors is given with 'ignore' or 'replace'.
 6	endswith(suffix, beg=0, end=len(string))
@@ -95,3 +97,5 @@ Converts lowercase letters in string to uppercase
 Returns original string leftpadded with zeros to a total of width characters; intended for numbers, zfill() retains any sign given (less one zero)
 40	isdecimal()
 Returns true if a unicode string contains only decimal characters and false otherwise
+
+"""

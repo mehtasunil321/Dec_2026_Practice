@@ -1,6 +1,6 @@
 # Lambda is a small anonymous function
-nameOFFunction = lambda print("somemthing ")
+nameOFFunction = lambda x: x * x
 
 
 
-print(nameOFFunction(6))  # Output: 25
+print(nameOFFunction(6))  # Output: 36

@@ -1,12 +1,11 @@
-# from collections import defaultdict
+from collections import defaultdict
 
 
 
 dd = defaultdict(int)  # default value = 0
 
 
-    print(dd['mango'])  # This will raise KeyError
-    print(dd['mango'])  # This will not raise KeyError
+print(dd['mango'])  # 0 -- defaultdict does not raise KeyError
 dd['apple'] += 1
 dd['banana'] += 2   
 

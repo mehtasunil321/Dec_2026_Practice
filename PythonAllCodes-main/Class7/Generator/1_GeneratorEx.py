@@ -147,7 +147,7 @@ def timed_gen():
         yield i
 
 
-Add code for map filter etc 
+# TODO: Add code for map filter etc
 for value in timed_gen():
     if value < 5:  # Limit output for demonstration
         print(value)

@@ -35,6 +35,7 @@ class Y(X):
 class Z(X):
     # def func(self):
     #     print("Function from class Z")
+    pass
 
 class W(Z,Y):
     pass    

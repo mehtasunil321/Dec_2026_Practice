@@ -21,8 +21,6 @@ with ThreadPoolExecutor(max_workers=2) as executor:
     future_results = [executor.submit(io_bound_task, i) for i in range(4)]
     for future in future_results:
         print(future.result())
-    consumer_thread.join()
-consumer_thread.join()
 # Example of ThreadPoolExecutor in a class method
 
 class ThreadPoolExample:
@@ -40,12 +38,6 @@ class ThreadPoolExample:
 example = ThreadPoolExample(max_workers=3)
 results = example.run_tasks(range(5))
 print("Class method ThreadPool results:", results)
-        while not self.queue.empty():
-            task = self.queue.get()
-            print(f"Processing task: {task}")
-            time.sleep(1)
-            self.queue.task_done()
-            time.sleep(1)
 # Example of ThreadPoolExecutor in a class method
 class ThreadPoolExample:
     def __init__(self, max_workers=2):

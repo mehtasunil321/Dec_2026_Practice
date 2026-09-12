@@ -9,18 +9,21 @@ DATABASE_URL = "sqlite:///./crud_demo.db"
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 Base = declarative_base()
-Base.metadata.create_all(bind=engine)
+app = FastAPI()
 class Product(Base):
     __tablename__ = "Products"
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String, index=True)
     description = Column(String, index=True)
-class ProductRead(ProductCreate):
-    id: int
 
-    class ProductCreate(BaseModel):
+Base.metadata.create_all(bind=engine)
+
+class ProductCreate(BaseModel):
     name: str
     description: str
+
+class ProductRead(ProductCreate):
+    id: int
 
 
 def get_db():
@@ -29,10 +32,6 @@ def get_db():
         yield db
     finally:
         db.close()
-@app.get("/products/", response_model=list[ProductRead])
-def read_products(db: Session = Depends(get_db)):
-    db.query("Select * from Products ")
-    return db.query(Product).all()
 
 
 @app.post("/products/", response_model=ProductRead)
@@ -61,11 +60,6 @@ def update_product(product_id: int, product: ProductCreate, db: Session = Depend
     db.refresh(db_product)
     return db_product
 
-
-
-
-
-app = FastAPI()
 
 
 

@@ -54,4 +54,4 @@ key_to_check = "id"
 if key_to_check in d4["person"]:
     print(f"Key '{key_to_check}' found in d4['person']: {d4['person'][key_to_check]}")
 else:
-    print(f"Key '{key_to_check})'
+    print(f"Key '{key_to_check}' not found in d4['person']")

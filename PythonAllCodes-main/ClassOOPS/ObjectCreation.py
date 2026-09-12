@@ -53,10 +53,10 @@ teddy.bark()
 
 # Example 5
 class Laptop:
-    def __init__(self, brand,size):  __name__()
+    def __init__(self, brand, size):
         self.brand = brand
-        self.size - size
+        self.size = size
     
-l1 = Laptop("Dell")
-l1 = Laptop("GGGG")
+l1 = Laptop("Dell", 15)
+l1 = Laptop("GGGG", 14)
 print(l1.brand)

@@ -1,4 +1,4 @@
 import support
 
-contents = (dir)support
-print(content)
+contents = dir(support)
+print(contents)

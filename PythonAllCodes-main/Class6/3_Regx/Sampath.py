@@ -6,7 +6,7 @@ def function(input):
     if((i== 0 or input[i-1] !=c) and ((i== len(input)-1 or input[i+1]) !=c)):
       return c 
 
-      def function(input):
+def function(input):
     for i, c in enumerate(input):
         # Check if current char differs from both neighbors
         if ((i == 0 or input[i-1] != c) and 
@@ -14,4 +14,4 @@ def function(input):
             return c
     return None  # Explicit return when no unique character found
 
-function(input)
+print(function(input))

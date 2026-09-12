@@ -1,5 +1,7 @@
 #Execute all these through shell
 
+"""
+Interactive shell session (copy each >>> line into a Python REPL):
 >>> 2 + 2
 4
 >>> 50 - 5*6
@@ -63,3 +65,5 @@
 '"Yes," he said.'
 >>> '"Isn\'t," she said.'
 '"Isn\'t," she said.'
+
+"""

@@ -29,12 +29,12 @@ class B(A):
     a2=90    
     def fun():
         pass
-     def add():
+    def add():
         pass
 
 
 bobj = B()
-bobj.
+# bobj.
 
 
 obj1 = Sample()
